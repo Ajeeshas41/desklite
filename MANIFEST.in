@@ -1,0 +1,5 @@
+exclude manage_dev.py
+recursive-include desklite/core/templates *
+recursive-include desklite/core/static *
+recursive-include desklite/app_template *
+recursive-include desklite/project_template *

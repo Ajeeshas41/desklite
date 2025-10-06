@@ -1,0 +1,25 @@
+[project]
+name = "desklite"
+version = "0.1.0"
+description = "Lightweight modular desktop app framework using Flask, HTMX, and PyWebView."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=2.3.0",
+    "Flask-SQLAlchemy>=3.0.0",
+    "PyWebView>=4.0",
+    "python-dotenv>=1.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/ajeeshas41/desklite"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+desklite = "desklite.main:cli"
+
+[tool.setuptools]
+include-package-data = true
