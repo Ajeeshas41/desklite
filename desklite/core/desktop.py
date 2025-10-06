@@ -1,5 +1,7 @@
-import webview
 from threading import Thread
+from desklite.core.chrome import run
+
+
 
 
 def launch(flask_app):
@@ -8,12 +10,9 @@ def launch(flask_app):
 
     Thread(target=run_flask, daemon=True).start()
 
-    webview.create_window(
-        title=flask_app.settings.APP_NAME,
-        url="http://127.0.0.1:5000/",
-        width=flask_app.settings.WINDOW_WIDTH,
-        height=flask_app.settings.WINDOW_HEIGHT,
-        resizable=flask_app.settings.WINDOW_RESIZABLE,
-    )
+    process = run(flask_app, url="http://127.0.0.1:5000/")
 
-    webview.start(debug=flask_app.debug)
+    if process:
+        process.wait()
+
+    print("App closed")

@@ -7,7 +7,6 @@ requires-python = ">=3.11"
 dependencies = [
     "Flask>=2.3.0",
     "Flask-SQLAlchemy>=3.0.0",
-    "PyWebView>=4.0",
     "python-dotenv>=1.0",
 ]
 
